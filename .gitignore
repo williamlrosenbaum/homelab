@@ -1,0 +1,5 @@
+.env
+barstock.env
+barstock/
+barstock-data/
+*.bak

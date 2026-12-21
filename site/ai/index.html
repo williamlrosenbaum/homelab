@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShackGPT | William Rosenbaum</title>
+  <meta name="description" content="ShackGPT: a small AI chatbot running live from the shack, William Rosenbaum's apartment in San Marcos.">
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body class="chat-page">
+  <header class="site-header">
+    <a class="logo" href="/">William Rosenbaum</a>
+    <nav class="site-nav">
+      <a href="/">Home</a>
+      <a href="/ai/" aria-current="page">ShackGPT</a>
+    </nav>
+  </header>
+  <main class="chat-main">
+    <div class="chat-title">
+      <h1>ShackGPT</h1>
+      <p class="tagline">Brought to you live from the shack, my apartment in San Marcos.</p>
+      <span id="status" class="status status-checking">Checking...</span>
+    </div>
+
+    <div id="messages" class="messages" aria-live="polite">
+      <div class="msg msg-bot">Hey, I'm ShackGPT. I run on a laptop in William's apartment, so be gentle. Ask me anything, or ask me about William.</div>
+    </div>
+
+    <form id="chat-form" class="chat-form">
+      <textarea id="input" rows="2" maxlength="1000" placeholder="Message ShackGPT..." aria-label="Message ShackGPT"></textarea>
+      <div class="chat-actions">
+        <span id="counter" class="counter">0 / 1000</span>
+        <button type="button" id="new-chat" class="btn-secondary">New chat</button>
+        <button type="submit" id="send" class="btn-primary">Send</button>
+      </div>
+    </form>
+    <p id="meta" class="meta">Small local model, answers can be wrong. Chats aren't saved.</p>
+  </main>
+  <script src="/assets/chat.js"></script>
+</body>
+</html>

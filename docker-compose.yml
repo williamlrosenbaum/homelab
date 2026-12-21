@@ -1,0 +1,68 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    ports: ["127.0.0.1:11434:11434"]
+    volumes: ["ollama:/root/.ollama"]
+    deploy:
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, count: all, capabilities: [gpu] }]
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    restart: unless-stopped
+    ports: ["127.0.0.1:3000:8080"]
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+    volumes: ["open-webui:/app/backend/data"]
+    depends_on: [ollama]
+
+  site:
+    image: nginx:alpine
+    restart: unless-stopped
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+
+  shackgpt:
+    build: ./shackgpt
+    restart: unless-stopped
+    volumes:
+      - ./shackgpt/system-prompt.txt:/app/system-prompt.txt:ro
+    environment:
+      - OLLAMA_URL=http://ollama:11434
+      - MODEL=qwen3:4b-instruct-2507-q4_K_M
+      - HIDE_THINKING=false
+      - SHACKGPT_ENABLED=true
+      # Limits: change a number, then run: docker compose up -d shackgpt
+      - RATE_LIMIT=20        # messages per visitor per hour
+      - MAX_CHARS=1000       # longest message
+      - NUM_PREDICT=512      # longest reply, in tokens
+      - MAX_WAITING=3        # visitors allowed to wait in line
+    depends_on:
+      - ollama
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+    depends_on:
+      - site
+  barstock:
+    build: ./barstock
+    init: true
+    restart: unless-stopped
+    env_file: ./barstock.env
+    environment:
+      - BAR_INVENTORY_HOST=0.0.0.0
+      - BAR_INVENTORY_PORT=4173
+      - BAR_INVENTORY_DB=/app/data/inventory.db
+      - TZ=America/Chicago
+    volumes:
+      - ./barstock-data:/app/data
+volumes:
+  ollama:
+  open-webui:

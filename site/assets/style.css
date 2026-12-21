@@ -1,0 +1,82 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+  line-height: 1.6;
+}
+main { max-width: 680px; margin: 0 auto; padding: 4rem 1.5rem; }
+main > header { text-align: center; margin-bottom: 3rem; }
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); margin: 0 0 0.25rem; line-height: 1.2; }
+.tagline { color: #94a3b8; font-size: 1.1rem; margin: 0; }
+.badge {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 0.35rem 1rem;
+  border: 1px solid #f59e0b;
+  border-radius: 999px;
+  color: #f59e0b;
+  font-size: 0.95rem;
+}
+h2 { font-size: 1.4rem; border-bottom: 1px solid #334155; padding-bottom: 0.4rem; }
+p { color: #cbd5e1; }
+.links { display: flex; gap: 1rem; justify-content: center; margin-top: 2.5rem; flex-wrap: wrap; }
+.links a {
+  color: #e2e8f0;
+  text-decoration: none;
+  border: 1px solid #475569;
+  border-radius: 8px;
+  padding: 0.5rem 1.1rem;
+}
+.links a:hover { border-color: #f59e0b; color: #f59e0b; }
+.skills { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.skills li { background: #1e293b; border: 1px solid #334155; border-radius: 999px; padding: 0.25rem 0.85rem; font-size: 0.95rem; }
+footer { text-align: center; color: #64748b; font-size: 0.9rem; margin-top: 3rem; }
+
+/* Shared header */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem 1.5rem;
+  padding: 0.9rem 1.5rem;
+  background: rgba(15, 23, 42, 0.92);
+  border-bottom: 1px solid #1e293b;
+  backdrop-filter: blur(6px);
+}
+.logo { color: #e2e8f0; text-decoration: none; font-weight: 700; font-size: 1.15rem; letter-spacing: 0.02em; }
+.logo:hover { color: #f59e0b; }
+.site-nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+.site-nav a { color: #cbd5e1; text-decoration: none; padding-bottom: 2px; border-bottom: 2px solid transparent; }
+.site-nav a:hover { color: #f59e0b; }
+.site-nav a[aria-current="page"] { color: #f59e0b; border-bottom-color: #f59e0b; }
+.site-nav .soon { color: #64748b; cursor: default; }
+.site-nav .soon small { font-size: 0.7rem; border: 1px solid #475569; border-radius: 999px; padding: 0 0.4rem; margin-left: 0.3rem; }
+
+/* ShackGPT chat page */
+.chat-main { max-width: 760px; padding: 1.5rem 1rem 2rem; display: flex; flex-direction: column; min-height: calc(100vh - 60px); }
+.chat-title { text-align: center; margin-bottom: 1rem; }
+.chat-title h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); }
+.status { display: inline-block; margin-top: 0.6rem; padding: 0.2rem 0.8rem; border-radius: 999px; font-size: 0.85rem; border: 1px solid #475569; color: #94a3b8; }
+.status-online { border-color: #22c55e; color: #22c55e; }
+.status-busy { border-color: #f59e0b; color: #f59e0b; }
+.status-napping { border-color: #64748b; color: #94a3b8; }
+.messages { flex: 1; display: flex; flex-direction: column; gap: 0.75rem; padding: 1rem 0; overflow-y: auto; }
+.msg { max-width: 85%; padding: 0.65rem 0.9rem; border-radius: 12px; white-space: pre-wrap; word-wrap: break-word; line-height: 1.5; }
+.msg-user { align-self: flex-end; background: #f59e0b; color: #0f172a; border-bottom-right-radius: 4px; }
+.msg-bot { align-self: flex-start; background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-bottom-left-radius: 4px; }
+.msg-note { align-self: center; color: #94a3b8; font-size: 0.9rem; font-style: italic; }
+.msg-bot.thinking::after { content: "\2026"; animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: 0.2; } }
+.chat-form { position: sticky; bottom: 0; background: #0f172a; padding-top: 0.5rem; }
+.chat-form textarea { width: 100%; resize: vertical; min-height: 3rem; padding: 0.7rem 0.9rem; border-radius: 10px; border: 1px solid #475569; background: #1e293b; color: #e2e8f0; font: inherit; }
+.chat-form textarea:focus { outline: none; border-color: #f59e0b; }
+.chat-actions { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.5rem; }
+.counter { margin-right: auto; color: #64748b; font-size: 0.85rem; }
+.btn-primary, .btn-secondary { font: inherit; border-radius: 8px; padding: 0.45rem 1.1rem; cursor: pointer; }
+.btn-primary { background: #f59e0b; color: #0f172a; border: 1px solid #f59e0b; font-weight: 600; }
+.btn-primary.stop { background: #ef4444; border-color: #ef4444; color: #fff; }
+.btn-secondary { background: transparent; color: #cbd5e1; border: 1px solid #475569; }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.meta { text-align: center; color: #64748b; font-size: 0.85rem; margin: 0.6rem 0 0; }
+a { color: #f59e0b; }
