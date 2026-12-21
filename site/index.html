@@ -76,32 +76,7 @@ under construction, but live</pre>
     <section class="section" id="about-this-site">
       <div class="wrap">
         <h2>About this site</h2>
-        <p class="sub">Everything here runs on "shack", an old Acer laptop in my apartment that I turned into a home server.</p>
-        <div class="flow" aria-label="How a request reaches this site">
-          <span>Your browser</span><span class="arrow">&rarr;</span>
-          <span>Cloudflare</span><span class="arrow">&rarr;</span>
-          <span>Secure tunnel</span><span class="arrow">&rarr;</span>
-          <span>Shack (Ubuntu Server)</span><span class="arrow">&rarr;</span>
-          <span>Docker containers</span>
-        </div>
-        <div class="cards how">
-          <div class="card">
-            <h3>The server</h3>
-            <p>The laptop runs Ubuntu Server with no desktop. Every part of the site lives in its own Docker container, and Docker Compose starts them all with one command.</p>
-          </div>
-          <div class="card">
-            <h3>Getting online</h3>
-            <p>A Cloudflare Tunnel connects the laptop out to Cloudflare, so the site is public without opening any ports on my home router. Cloudflare also handles the domain and HTTPS.</p>
-          </div>
-          <div class="card">
-            <h3>The apps</h3>
-            <p>nginx serves these pages and passes chat requests to ShackGPT, a Python (FastAPI) app that talks to a Qwen3 4B model running locally on the laptop's GPU through Ollama. Bar Stock Check runs in its own container on its own subdomain.</p>
-          </div>
-          <div class="card">
-            <h3>Updates</h3>
-            <p>The site's code lives in a GitHub repo. To ship a change, I merge it on GitHub, pull it on the server and restart the containers.</p>
-          </div>
-        </div>
+        <p class="about-site">"The shack" is the nickname for my college apartment in San Marcos. I had an old laptop lying around, so I loaded Ubuntu Server on it and built this portfolio website. The server hosts my projects and the website itself. Everything is on GitHub, so <a href="https://github.com/williamlrosenbaum">check it out</a>.</p>
       </div>
     </section>
   </main>

@@ -171,9 +171,6 @@ a { color: var(--ink); }
 .contact-list .label { width: 6rem; color: var(--muted); }
 @media (max-width: 760px) { .skills { grid-template-columns: 1fr; } .skills dd { margin-bottom: 0.6rem; } }
 
+
 /* About this site */
-.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 2rem; }
-.flow span:not(.arrow) { background: var(--bg-soft); border: 1px solid var(--line); border-radius: 6px; padding: 0.35rem 0.8rem; font-size: 0.92rem; font-weight: 600; }
-.flow .arrow { color: var(--muted); }
-.cards.how { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-.cards.how .card p { margin-bottom: 0; }
+.about-site { color: var(--ink-2); font-size: 1.05rem; max-width: 46rem; margin: 0; }
