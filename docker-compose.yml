@@ -24,6 +24,9 @@ services:
     volumes:
       - ./site:/usr/share/nginx/html:ro
       - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      # Zombie Defense web demo: the built docs/ folder of a clone of the game's own repo,
+      # served at /zombie-defense/. Update the game with: cd ~/ZombieDefense && git pull
+      - ../ZombieDefense/docs:/usr/share/nginx/zombie-defense:ro
 
   shackgpt:
     build: ./shackgpt
