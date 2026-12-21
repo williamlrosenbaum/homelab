@@ -4,37 +4,77 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>William Rosenbaum | Portfolio</title>
-  <meta name="description" content="William Rosenbaum: Computer Information Systems student at Texas State University. Portfolio under construction.">
+  <meta name="description" content="William Rosenbaum: Computer Information Systems student at Texas State University.">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="logo" href="/">William Rosenbaum</a>
-    <nav class="site-nav">
-      <a href="/" aria-current="page">Home</a>
-      <a href="/ai/">ShackGPT</a>
-      <a href="https://bar.williamlrosenbaum.com">Bar Stock</a>
-    </nav>
+    <div class="wrap">
+      <a class="logo" href="/">William Rosenbaum</a>
+      <nav class="site-nav">
+        <a href="/" aria-current="page">Home</a>
+        <a href="/about/">About</a>
+        <a href="/resume/">Resume</a>
+        <a href="/ai/">ShackGPT</a>
+        <a href="https://bar.williamlrosenbaum.com">Bar Stock</a>
+        <a href="/contact/">Contact</a>
+      </nav>
+    </div>
   </header>
   <main>
-    <header>
-      <h1>William Rosenbaum</h1>
-      <p class="tagline">Computer Information Systems student at Texas State University</p>
-      <span class="badge">Portfolio under construction</span>
-    </header>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <p class="hello">Hello, I'm</p>
+          <h1>William Rosenbaum</h1>
+          <p class="lead">Computer Information Systems student at Texas State University. I build small, practical software and run it on a homelab in my apartment.</p>
+          <div class="actions">
+            <a class="btn btn-dark" href="/about/">More about me</a>
+            <a class="btn btn-outline" href="/contact/">Contact me</a>
+          </div>
+        </div>
+        <div class="terminal" aria-hidden="true">
+          <div class="terminal-bar"><span></span><span></span><span></span></div>
+<pre><span class="p">will@shack:~$</span> docker compose ps
+ollama      running
+shackgpt    running
+barstock    running
+site        running
+<span class="p">will@shack:~$</span> echo $STATUS
+under construction, but live</pre>
+        </div>
+      </div>
+    </section>
 
-    <section>
-      <h2>About me</h2>
-      <p>
-        I'm a Computer Information Systems student at Texas State University, graduating in Fall 2027.
-        I like building practical tools that solve real problems, like <strong>Bar Stock Check</strong>,
-        an inventory and AI assistant app I built for a busy rooftop bar after seeing its stockouts firsthand.
-      </p>
-      <p>
-        This site runs on my own homelab, a repurposed laptop running Ubuntu Server, Docker and a local AI model.
-        Try it out on the <a href="/ai/">ShackGPT</a> page.
-      </p>
+    <section class="section section-soft">
+      <div class="wrap">
+        <h2>Projects</h2>
+        <p class="sub">Things I've built and host myself.</p>
+        <div class="cards">
+          <div class="card">
+            <h3>ShackGPT</h3>
+            <p>A chat wrapper around a small local model running on my homelab laptop.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Ollama</span></div>
+            <a class="link" href="/ai/">Open ShackGPT &rarr;</a>
+          </div>
+          <div class="card">
+            <h3>Bar Stock Check</h3>
+            <p>Inventory tracking for a bar, with logins and an AI assistant for stock questions.</p>
+            <div class="tags"><span class="tag">Node</span><span class="tag">SQLite</span><span class="tag">Claude API</span></div>
+            <a class="link" href="https://bar.williamlrosenbaum.com">Open Bar Stock &rarr;</a>
+          </div>
+          <div class="card">
+            <h3>Zombie defense game</h3>
+            <p>A browser game in progress. Coming soon.</p>
+            <div class="tags"><span class="tag">Coming soon</span></div>
+            <span class="link">Not live yet</span>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
+  <footer class="site-footer">
+    <div class="wrap"><span>&copy; 2026 William Rosenbaum</span><span>Hosted on my homelab</span></div>
+  </footer>
 </body>
 </html>
