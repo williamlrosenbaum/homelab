@@ -170,3 +170,7 @@ a { color: var(--ink); }
 .contact-list li { padding: 0.9rem 0; border-bottom: 1px solid var(--line); display: flex; gap: 1rem; }
 .contact-list .label { width: 6rem; color: var(--muted); }
 @media (max-width: 760px) { .skills { grid-template-columns: 1fr; } .skills dd { margin-bottom: 0.6rem; } }
+
+
+/* About this site */
+.about-site { color: var(--ink-2); font-size: 1.05rem; max-width: 46rem; margin: 0; }
