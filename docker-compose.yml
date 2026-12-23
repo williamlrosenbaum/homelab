@@ -66,6 +66,17 @@ services:
       - TZ=America/Chicago
     volumes:
       - ./barstock-data:/app/data
+
+  # Gym Journal, built from a clone of its own repo next to this one and reached through the
+  # tunnel at gym.williamlrosenbaum.com. Update it with:
+  # cd ~/GymJournal && git pull && cd ~/homelab && docker compose up -d --build gymjournal
+  gymjournal:
+    build: ../GymJournal
+    restart: unless-stopped
+    volumes:
+      - gymjournal-data:/app/data
+
 volumes:
   ollama:
   open-webui:
+  gymjournal-data:
