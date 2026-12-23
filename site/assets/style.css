@@ -86,15 +86,20 @@ a { color: var(--ink); }
 .section-soft { background: var(--bg-soft); }
 .section h2 { font-size: 1.7rem; margin: 0 0 0.4rem; letter-spacing: -0.01em; }
 .section .sub { color: var(--muted); margin: 0 0 2rem; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
 .card {
   background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 1.5rem; display: flex; flex-direction: column;
+  padding: 1.5rem; display: flex; flex-direction: column; overflow: hidden;
 }
+/* Picture across the top of a project card, out to the card's edges */
+.thumb {
+  display: block; width: calc(100% + 3rem); height: auto; aspect-ratio: 2 / 1; object-fit: cover;
+  margin: -1.5rem -1.5rem 1.25rem; border-bottom: 1px solid var(--line);
+}
+.thumb-icon { display: flex; align-items: center; justify-content: center; background: var(--ink); color: #fff; }
+.thumb-icon svg { width: 72px; }
 .card h3 { margin: 0 0 0.4rem; font-size: 1.15rem; }
 .card p { color: var(--muted); margin: 0 0 1.2rem; flex: 1; }
-.card .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem; }
-.tag { font-size: 0.78rem; color: var(--ink-2); background: var(--bg-soft); border: 1px solid var(--line); border-radius: 999px; padding: 0.1rem 0.6rem; }
 .card .link { font-weight: 600; text-decoration: none; }
 .card .link:hover { text-decoration: underline; }
 
@@ -153,6 +158,7 @@ a { color: var(--ink); }
   .hero { padding: 3rem 0; }
   .hero .wrap { grid-template-columns: 1fr; gap: 2.2rem; }
   .terminal { font-size: 0.82rem; }
+  .cards { grid-template-columns: 1fr; }
 }
 
 /* Resume entries */
