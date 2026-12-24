@@ -24,9 +24,9 @@ data_dir() {
   local name
   case "$1" in
     barstock) [ ! -d "$REPO/barstock-data" ] || echo "$REPO/barstock-data" ;;
-    gymjournal|open-webui)
+    gymjournal|zombie-scores|open-webui)
       local volume=$1
-      [ "$1" = gymjournal ] && volume=gymjournal-data
+      [ "$1" = open-webui ] || volume=$1-data
       name=$(docker volume ls -q \
         --filter "label=com.docker.compose.project=$(basename "$REPO")" \
         --filter "label=com.docker.compose.volume=$volume")

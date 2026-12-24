@@ -50,6 +50,7 @@ save_data() {
 
 save_data gymjournal
 save_data barstock
+save_data zombie-scores
 save_data open-webui
 
 # The homelab folder, including the secret .env files that are not on GitHub.

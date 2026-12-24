@@ -2,15 +2,15 @@
 # Puts one app's data back from a backup.
 #   sudo backup/restore.sh gymjournal                 newest complete backup
 #   sudo backup/restore.sh gymjournal /path/to.tar.gz a specific one
-# Apps: gymjournal, barstock, open-webui
+# Apps: gymjournal, barstock, zombie-scores, open-webui
 set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/common.sh"
 need_root
 
 service=${1:-}
 case "$service" in
-  gymjournal|barstock|open-webui) ;;
-  *) die "say which app: gymjournal, barstock or open-webui" ;;
+  gymjournal|barstock|zombie-scores|open-webui) ;;
+  *) die "say which app: gymjournal, barstock, zombie-scores or open-webui" ;;
 esac
 
 archive=${2:-}
