@@ -1,0 +1,10 @@
+[Unit]
+Description=Nightly backup of shack
+
+[Timer]
+OnCalendar=*-*-* 04:00:00 America/Chicago
+# If the laptop was off at 4 AM, back up soon after it next starts.
+Persistent=true
+
+[Install]
+WantedBy=timers.target
