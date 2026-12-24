@@ -7,6 +7,7 @@ to a USB drive. If the laptop was off at 4, it runs soon after the next start.
 |---|---|
 | Gym Journal accounts and workouts | AI models (their names are saved) |
 | Bar Stock Check database | Docker images |
+| Zombie Defense leaderboard and player list | |
 | Open WebUI accounts and chats | The ZombieDefense and GymJournal code (on GitHub) |
 | This folder, including `.env` and `barstock.env` | Open WebUI's cache |
 | Ubuntu settings (`/etc`) and SSH keys | |
@@ -40,7 +41,7 @@ Each login also shows how old the last good backup is, and warns after 2 days wi
 ## Put one app's data back
 
     cd ~/homelab
-    sudo backup/restore.sh gymjournal            # or barstock, or open-webui
+    sudo backup/restore.sh gymjournal            # or barstock, zombie-scores, open-webui
 
 This uses the newest complete backup. Add a file path at the end to use an older one. The data it
 replaces is kept in `/var/lib/shack-backup`, so a mistaken restore can be undone.
@@ -66,7 +67,7 @@ replaces is kept in `/var/lib/shack-backup`, so a mistaken restore can be undone
 
        cd ~/homelab
        sudo apt install -y rsync
-       for app in gymjournal barstock open-webui; do sudo backup/restore.sh $app; done
+       for app in gymjournal barstock zombie-scores open-webui; do sudo backup/restore.sh $app; done
        docker compose up -d --build
        sudo cat /tmp/old/info/ollama-models.txt
        docker compose exec ollama ollama pull MODEL_NAME

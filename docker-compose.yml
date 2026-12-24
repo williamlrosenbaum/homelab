@@ -46,6 +46,17 @@ services:
     depends_on:
       - ollama
 
+  # Zombie Defense's shared leaderboard and player counts. See who played with:
+  # docker compose exec zombie-scores python admin.py
+  zombie-scores:
+    build: ./zombie-scores
+    restart: unless-stopped
+    environment:
+      - RATE_LIMIT=120       # runs, scores and names sent per visitor per hour
+      - TZ=America/Chicago
+    volumes:
+      - zombie-scores-data:/app/data
+
   cloudflared:
     image: cloudflare/cloudflared:latest
     restart: unless-stopped
@@ -80,3 +91,4 @@ volumes:
   ollama:
   open-webui:
   gymjournal-data:
+  zombie-scores-data:
