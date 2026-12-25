@@ -1,10 +1,12 @@
 """Zombie Defense scores: the shared leaderboard, and a record of who played.
 
 The game calls these from the visitor's browser (nginx passes /zombie-defense/api/ here):
-  GET  /scores  the best runs on each map
-  POST /play    a run started: {"map": 0, "player": "<random browser id>", "name": "BOB"}
+  GET  /scores  the best runs on each map: ?season=2
+  POST /play    a run started: {"map": 0, "player": "<random browser id>", "name": "BOB", "season": 2}
   POST /score   it ended: {"run": "<from /play>", "xp": 0, "time": 0, "kills": 0, "level": 1}
   POST /name    put a name on it afterwards: {"run": "...", "name": "BOB"}
+
+Each season has its own leaderboard. The game names its season (SEASON in web_scores.py).
 
 A score needs a run that was started here, has to fit in the time since then, and has to be
 one the game could give. That stops made-up numbers, not somebody determined to cheat.
@@ -92,6 +94,7 @@ class Play(BaseModel):
     map: int = Field(ge=0, lt=MAPS)
     player: str = Field(pattern=r"^[0-9a-f]{32}$")
     name: str = Field("", max_length=40)
+    season: int = Field(1, ge=1, le=1000)
 
 
 class Score(BaseModel):
@@ -107,18 +110,18 @@ class Name(BaseModel):
     name: str = Field(max_length=40)
 
 
-def board(db, map_index):
+def board(db, map_index, season):
     """The best run of each player, so one person can't fill the board."""
     return db.execute("""
         SELECT id, name, xp, kills, level, seconds FROM (
             SELECT *, ROW_NUMBER() OVER (PARTITION BY player, name ORDER BY xp DESC, id) AS nth
-            FROM runs WHERE map = ? AND xp > 0)
-        WHERE nth = 1 ORDER BY xp DESC, id LIMIT ?""", (map_index, KEEP)).fetchall()
+            FROM runs WHERE map = ? AND season = ? AND xp > 0)
+        WHERE nth = 1 ORDER BY xp DESC, id LIMIT ?""", (map_index, season, KEEP)).fetchall()
 
 
-def answer(db, run=None):
+def answer(db, season, run=None):
     """Every map's board, and where `run` is on its own (None if it isn't)."""
-    boards = [board(db, i) for i in range(MAPS)]
+    boards = [board(db, i, season) for i in range(MAPS)]
     out = {"maps": [[{"name": r["name"], "xp": r["xp"], "kills": r["kills"], "level": r["level"],
                       "time": r["seconds"]} for r in rows] for rows in boards]}
     if run:
@@ -140,10 +143,10 @@ def health():
 
 
 @api.get("/scores")
-def scores(response: Response):
+def scores(response: Response, season: int = 1):
     response.headers["Cache-Control"] = "no-store"
     with store.connect() as db:
-        return answer(db)
+        return answer(db, season)
 
 
 @api.post("/play")
@@ -151,8 +154,9 @@ def play(body: Play, request: Request):
     limit(request)
     token, name = secrets.token_urlsafe(18), clean_name(body.name)
     with store.connect() as db:
-        db.execute("INSERT INTO runs (token, player, name, map, started) VALUES (?, ?, ?, ?, ?)",
-                   (token, body.player, name, body.map, time.time()))
+        db.execute("""INSERT INTO runs (token, player, name, map, started, season)
+                      VALUES (?, ?, ?, ?, ?, ?)""",
+                   (token, body.player, name, body.map, time.time(), body.season))
     return {"run": token, "name": name}
 
 
@@ -169,7 +173,7 @@ def score(body: Score, request: Request):
                           (now, body.xp, body.time, body.kills, body.level, run["id"]))
         if not done.rowcount:
             raise HTTPException(409, "That run already has a score.")
-        return answer(db, run)
+        return answer(db, run["season"], run)
 
 
 @api.post("/name")
@@ -181,7 +185,7 @@ def rename(body: Name, request: Request):
             raise HTTPException(409, "That run is over.")
         new = clean_name(body.name)
         db.execute("UPDATE runs SET name = ? WHERE id = ?", (new, run["id"]))
-        return {**answer(db, run), "name": new}
+        return {**answer(db, run["season"], run), "name": new}
 
 
 app.include_router(api)
