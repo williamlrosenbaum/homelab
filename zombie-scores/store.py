@@ -28,4 +28,10 @@ def setup():
         # seasons: a big change to the game's rules starts a new board, and the old scores are kept
         if "season" not in [c["name"] for c in db.execute("PRAGMA table_info(runs)")]:
             db.execute("ALTER TABLE runs ADD COLUMN season INTEGER NOT NULL DEFAULT 1")
+        # one row per finished co-op game
+        db.execute("""CREATE TABLE IF NOT EXISTS coop (
+            id INTEGER PRIMARY KEY, map INTEGER NOT NULL, season INTEGER NOT NULL, ended REAL NOT NULL,
+            name1 TEXT NOT NULL, name2 TEXT NOT NULL, player1 TEXT NOT NULL, player2 TEXT NOT NULL,
+            xp INTEGER NOT NULL, seconds INTEGER NOT NULL, kills INTEGER NOT NULL,
+            level INTEGER NOT NULL)""")
         db.execute("CREATE INDEX IF NOT EXISTS runs_by_score ON runs (map, xp)")

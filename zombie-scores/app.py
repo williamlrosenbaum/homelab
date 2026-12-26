@@ -6,6 +6,11 @@ The game calls these from the visitor's browser (nginx passes /zombie-defense/ap
   POST /score   it ended: {"run": "<from /play>", "xp": 0, "time": 0, "kills": 0, "level": 1}
   POST /name    put a name on it afterwards: {"run": "...", "name": "BOB"}
 
+The co-op server (zombie-coop) sends in the games of two players:
+  POST /coop    {"map": 0, "names": ["BOB", "PLAYER 2"], "players": ["<id>", "<id>"], "season": 2,
+                 "xp": 0, "time": 0, "kills": 0, "level": 1}
+nginx doesn't pass that one on, so only our own containers can reach it.
+
 Each season has its own leaderboard. The game names its season (SEASON in web_scores.py).
 
 A score needs a run that was started here, has to fit in the time since then, and has to be
@@ -29,7 +34,7 @@ import store
 RATE_LIMIT = int(os.getenv("RATE_LIMIT", 120))      # requests that save something, per visitor...
 RATE_WINDOW = int(os.getenv("RATE_WINDOW", 3600))   # ...per this many seconds
 KEEP = 5                                            # places on each map's board
-MAPS = 3
+MAPS = 4
 NAME_TIME = 1800                                    # seconds after a run to put a name on it
 
 app = FastAPI(title="Zombie Defense scores", docs_url=None, redoc_url=None, openapi_url=None)
@@ -110,6 +115,17 @@ class Name(BaseModel):
     name: str = Field(max_length=40)
 
 
+class Coop(BaseModel):
+    map: int = Field(ge=0, lt=MAPS)
+    season: int = Field(1, ge=1, le=1000)
+    names: list[str] = Field(min_length=2, max_length=2)
+    players: list[str] = Field(min_length=2, max_length=2)
+    xp: int = Field(ge=0)
+    time: int = Field(ge=0)
+    kills: int = Field(ge=0)
+    level: int = Field(ge=1)
+
+
 def board(db, map_index, season):
     """The best run of each player, so one person can't fill the board."""
     return db.execute("""
@@ -119,11 +135,24 @@ def board(db, map_index, season):
         WHERE nth = 1 ORDER BY xp DESC, id LIMIT ?""", (map_index, season, KEEP)).fetchall()
 
 
+def coop_board(db, map_index, season):
+    """The best game of each pair, whichever of the two opened the room."""
+    rows = db.execute("""
+        SELECT * FROM (
+            SELECT *, ROW_NUMBER() OVER (PARTITION BY MIN(player1, player2), MAX(player1, player2)
+                                         ORDER BY xp DESC, id) AS nth
+            FROM coop WHERE map = ? AND season = ? AND xp > 0)
+        WHERE nth = 1 ORDER BY xp DESC, id LIMIT ?""", (map_index, season, KEEP))
+    return [{"names": [r["name1"], r["name2"]], "xp": r["xp"], "kills": r["kills"], "level": r["level"],
+             "time": r["seconds"]} for r in rows]
+
+
 def answer(db, season, run=None):
     """Every map's board, and where `run` is on its own (None if it isn't)."""
     boards = [board(db, i, season) for i in range(MAPS)]
     out = {"maps": [[{"name": r["name"], "xp": r["xp"], "kills": r["kills"], "level": r["level"],
-                      "time": r["seconds"]} for r in rows] for rows in boards]}
+                      "time": r["seconds"]} for r in rows] for rows in boards],
+           "coop": [coop_board(db, i, season) for i in range(MAPS)]}
     if run:
         ids = [r["id"] for r in boards[run["map"]]]
         out["place"] = ids.index(run["id"]) + 1 if run["id"] in ids else None
@@ -186,6 +215,18 @@ def rename(body: Name, request: Request):
         new = clean_name(body.name)
         db.execute("UPDATE runs SET name = ? WHERE id = ?", (new, run["id"]))
         return {**answer(db, run["season"], run), "name": new}
+
+
+@app.post("/coop")                      # not on `api`: see the top of this file
+def coop(body: Coop):
+    names = [clean_name(name) or "PLAYER %d" % (i + 1) for i, name in enumerate(body.names)]
+    with store.connect() as db:
+        db.execute("""INSERT INTO coop (map, season, ended, name1, name2, player1, player2,
+                                        xp, seconds, kills, level)
+                      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                   (body.map, body.season, time.time(), *names, *body.players,
+                    body.xp, body.time, body.kills, body.level))
+    return {"ok": True}
 
 
 app.include_router(api)
