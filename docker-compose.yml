@@ -57,6 +57,18 @@ services:
     volumes:
       - zombie-scores-data:/app/data
 
+  # Zombie Defense's two-player co-op: this one runs the game itself, up to MAX_ROOMS at a time.
+  # Built from the same clone as the demo. After a git pull there, also run:
+  # cd ~/homelab && docker compose up -d --build zombie-coop
+  zombie-coop:
+    build:
+      context: ../ZombieDefense
+      dockerfile: coop/Dockerfile
+    init: true
+    restart: unless-stopped
+    environment:
+      - MAX_ROOMS=4          # games at the same time
+
   cloudflared:
     image: cloudflare/cloudflared:latest
     restart: unless-stopped
