@@ -68,6 +68,7 @@ services:
     restart: unless-stopped
     environment:
       - MAX_ROOMS=4          # games at the same time
+      - SCORES_URL=http://zombie-scores:8000/coop   # finished games go on the leaderboard
 
   cloudflared:
     image: cloudflare/cloudflared:latest
