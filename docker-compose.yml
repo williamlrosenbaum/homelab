@@ -27,6 +27,8 @@ services:
       # Zombie Defense web demo: the built docs/ folder of a clone of the game's own repo,
       # served at /zombie-defense/. Update the game with: cd ~/ZombieDefense && git pull
       - ../ZombieDefense/docs:/usr/share/nginx/zombie-defense:ro
+      # The co-op playtest's pages (see zombie-coop-playtest). Make that clone before this starts
+      - ../ZombieDefense-playtest/docs:/usr/share/nginx/zombie-defense-playtest:ro
 
   shackgpt:
     build: ./shackgpt
@@ -69,6 +71,21 @@ services:
     environment:
       - MAX_ROOMS=4          # games at the same time
       - SCORES_URL=http://zombie-scores:8000/coop   # finished games go on the leaderboard
+
+  # A second co-op server for test versions, at /zombie-defense-playtest/. It has its own clone, on
+  # whichever branch is being tested, and never touches the real game or its leaderboard.
+  # "profiles" keeps it out of a plain docker compose up. Start or update it with:
+  # docker compose up -d --build zombie-coop-playtest
+  # Stop it with: docker compose rm -sf zombie-coop-playtest
+  zombie-coop-playtest:
+    profiles: [playtest]
+    build:
+      context: ../ZombieDefense-playtest
+      dockerfile: coop/Dockerfile
+    init: true
+    restart: unless-stopped
+    environment:
+      - MAX_ROOMS=2          # no SCORES_URL: these games go on no leaderboard
 
   cloudflared:
     image: cloudflare/cloudflared:latest
